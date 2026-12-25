@@ -1,0 +1,9 @@
+{
+  "name": "Bumper Roulette",
+  "short_name": "Bumper Roulette",
+  "start_url": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#12141a",
+  "theme_color": "#16181f"
+}

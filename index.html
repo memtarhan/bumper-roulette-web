@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#16181f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Bumper Roulette</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Main Menu View -->
+    <section id="view-menu" class="view active">
+      <div class="profile-bar">
+        <div>
+          <div id="menu-level" class="accent-label">LV 1 • ROOKIE COMMUTER</div>
+          <div class="xp-track"><div id="menu-xp-fill" class="xp-fill"></div></div>
+        </div>
+        <div id="menu-scrap" class="scrap-pill">❖ 250 Scrap</div>
+      </div>
+
+      <div class="hero">
+        <div class="hero-icon">🛣️</div>
+        <h1>BUMPER ROULETTE</h1>
+        <p id="menu-equipped" class="muted">Equipped: Beat-Up Hatchback</p>
+      </div>
+
+      <div class="menu-actions">
+        <button id="btn-quick-play" class="btn btn-primary">QUICK COMMUTE</button>
+        <button id="btn-districts" class="btn btn-secondary">City Districts &amp; Fix the City</button>
+        <div class="btn-row">
+          <button id="btn-garage" class="btn btn-secondary">Garage</button>
+          <button id="btn-settings" class="btn btn-secondary">Settings</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- District Map View -->
+    <section id="view-districts" class="view">
+      <header class="sub-header">
+        <button class="btn-back" data-back>← Back</button>
+        <h2>City Districts</h2>
+        <div id="districts-scrap" class="scrap-pill small">❖ 250</div>
+      </header>
+      <div id="districts-list" class="scroll-content"></div>
+    </section>
+
+    <!-- Garage View -->
+    <section id="view-garage" class="view">
+      <header class="sub-header">
+        <button class="btn-back" data-back>← Back</button>
+        <h2>Garage</h2>
+        <div id="garage-scrap" class="scrap-pill small">❖ 250</div>
+      </header>
+      <div id="garage-content" class="scroll-content"></div>
+    </section>
+
+    <!-- Settings View -->
+    <section id="view-settings" class="view">
+      <header class="sub-header">
+        <button class="btn-back" data-back>← Back</button>
+        <h2>Settings</h2>
+        <div style="width: 60px"></div>
+      </header>
+      <div id="settings-content" class="scroll-content"></div>
+    </section>
+
+    <!-- Driving View -->
+    <section id="view-game" class="view game-view">
+      <canvas id="game-canvas"></canvas>
+      <div id="grime-overlay" class="grime-overlay hidden"></div>
+
+      <div class="hud-top">
+        <div class="hud-row">
+          <div class="hp-group">
+            <div class="hp-labels">
+              <span id="hud-hp-text">HP 95/95</span>
+              <span id="hud-scrap-text" class="scrap-text">❖0</span>
+            </div>
+            <div class="hp-track"><div id="hud-hp-fill" class="hp-fill"></div></div>
+          </div>
+          <div class="speed-box">
+            <div id="hud-speed" class="speed-val">0</div>
+            <div class="speed-unit">MPH</div>
+          </div>
+          <button id="btn-pause" class="icon-btn" aria-label="Pause">❚❚</button>
+        </div>
+        <div id="hud-progress-wrap" class="progress-track">
+          <div id="hud-progress-fill" class="progress-fill"></div>
+        </div>
+        <div id="hud-endless-row" class="endless-row hidden">
+          <span id="hud-mode-label" class="accent-label">ENDLESS COMMUTE</span>
+          <span id="hud-distance" class="mono">0m</span>
+        </div>
+      </div>
+
+      <div id="hud-banner" class="banner hidden"></div>
+      <div id="hud-pills" class="status-pills"></div>
+
+      <button id="btn-wipe" class="wipe-btn hidden">WIPE WINDSHIELD</button>
+
+      <div class="hud-bottom">
+        <div id="thumb-steer-group" class="thumb-group hidden">
+          <button id="btn-left" class="steer-btn">◀</button>
+          <button id="btn-right" class="steer-btn">▶</button>
+        </div>
+        <button id="btn-brake" class="brake-btn">BRAKE</button>
+      </div>
+
+      <!-- Tutorial Modal -->
+      <div id="modal-tutorial" class="modal hidden">
+        <div class="modal-card">
+          <h3 class="accent-text">HOW TO SURVIVE</h3>
+          <p class="modal-text">
+            • Drag on screen (or use ←/→ / A/D keys) to weave between lanes.<br />
+            • Hold BRAKE (or Space/↓) before concrete ridges &amp; craters to cut damage.<br />
+            • Graze potholes at speed for Near-Miss Combos!<br />
+            • Slow down inside green Repair Bays to patch HP.
+          </p>
+          <button id="btn-tutorial-go" class="btn btn-primary">LET'S DRIVE</button>
+        </div>
+      </div>
+
+      <!-- Pause Modal -->
+      <div id="modal-pause" class="modal hidden">
+        <div class="modal-card">
+          <h3>PAUSED</h3>
+          <button id="btn-resume" class="btn btn-primary">Resume</button>
+          <div class="btn-row">
+            <button id="btn-restart" class="btn btn-secondary">Restart</button>
+            <button id="btn-exit-run" class="btn btn-danger">Exit</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- End of Run Modal -->
+      <div id="modal-summary" class="modal hidden">
+        <div class="modal-card">
+          <div id="summary-icon" class="summary-icon">🏁</div>
+          <h3 id="summary-title">COMMUTE COMPLETE!</h3>
+          <div id="summary-stars" class="stars-row"></div>
+          <p id="summary-stats" class="muted"></p>
+          <p id="summary-rewards" class="scrap-text bold"></p>
+          <div id="summary-contracts" class="contracts-box"></div>
+          <div class="btn-row">
+            <button id="btn-summary-menu" class="btn btn-secondary">Menu</button>
+            <button id="btn-summary-again" class="btn btn-primary">Drive Again</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
